@@ -56,7 +56,7 @@ class ResizerState {
   }) {
     return ResizerState(
       selectedPaths: selectedPaths ?? this.selectedPaths,
-      croppedPath: clearPreview ? null : (croppedPath ?? this.croppedPath),
+      croppedPath: croppedPath ?? this.croppedPath,
       targetWidth: targetWidth ?? this.targetWidth,
       targetHeight: targetHeight ?? this.targetHeight,
       keepAspectRatio: keepAspectRatio ?? this.keepAspectRatio,

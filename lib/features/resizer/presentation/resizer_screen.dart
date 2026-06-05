@@ -18,6 +18,23 @@ class ResizerScreen extends ConsumerStatefulWidget {
 
 class _ResizerScreenState extends ConsumerState<ResizerScreen> {
   bool _isCropping = false;
+  late final TextEditingController _widthController;
+  late final TextEditingController _heightController;
+
+  @override
+  void initState() {
+    super.initState();
+    final state = ref.read(resizerControllerProvider);
+    _widthController = TextEditingController(text: state.targetWidth.toString());
+    _heightController = TextEditingController(text: state.targetHeight.toString());
+  }
+
+  @override
+  void dispose() {
+    _widthController.dispose();
+    _heightController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,15 +45,12 @@ class _ResizerScreenState extends ConsumerState<ResizerScreen> {
     final hasUnsavedResults = state.results.isNotEmpty;
     final isProcessing = state.isProcessing;
 
-    final widthController = TextEditingController(text: state.targetWidth.toString());
-    final heightController = TextEditingController(text: state.targetHeight.toString());
-
     ref.listen(resizerControllerProvider, (previous, next) {
-      if (previous?.targetWidth != next.targetWidth) {
-        widthController.text = next.targetWidth.toString();
+      if (previous?.targetWidth != next.targetWidth && next.targetWidth.toString() != _widthController.text) {
+        _widthController.text = next.targetWidth.toString();
       }
-      if (previous?.targetHeight != next.targetHeight) {
-        heightController.text = next.targetHeight.toString();
+      if (previous?.targetHeight != next.targetHeight && next.targetHeight.toString() != _heightController.text) {
+        _heightController.text = next.targetHeight.toString();
       }
     });
 
@@ -138,7 +152,7 @@ class _ResizerScreenState extends ConsumerState<ResizerScreen> {
                 children: [
                   Expanded(
                     child: TextField(
-                      controller: widthController,
+                      controller: _widthController,
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(
                         labelText: 'Width',
@@ -159,7 +173,7 @@ class _ResizerScreenState extends ConsumerState<ResizerScreen> {
                   ),
                   Expanded(
                     child: TextField(
-                      controller: heightController,
+                      controller: _heightController,
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(
                         labelText: 'Height',

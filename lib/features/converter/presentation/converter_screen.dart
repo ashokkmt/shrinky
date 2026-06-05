@@ -162,6 +162,17 @@ class ConverterScreen extends ConsumerWidget {
                 },
               ),
               const SizedBox(height: 16),
+            ],
+
+            ElevatedButton(
+              onPressed: (state.selectedPaths.isEmpty || state.isProcessing || isSameFormat)
+                  ? null
+                  : () => controller.processImages(),
+              child: const Text('Convert'),
+            ),
+
+            if (state.results.isNotEmpty && !state.isProcessing) ...[
+              const SizedBox(height: 16),
               Row(
                 children: [
                   Expanded(
@@ -209,13 +220,6 @@ class ConverterScreen extends ConsumerWidget {
                 ],
               ),
             ],
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: (state.selectedPaths.isEmpty || state.isProcessing || isSameFormat)
-                  ? null
-                  : () => controller.processImages(),
-              child: const Text('Convert'),
-            ),
           ],
         ),
       ),

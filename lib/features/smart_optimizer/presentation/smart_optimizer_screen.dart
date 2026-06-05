@@ -9,6 +9,8 @@ import '../../../shared/widgets/comparison_card.dart';
 import '../../../shared/widgets/crop_component/embedded_crop_widget.dart';
 import '../../../shared/models/processing_result.dart';
 
+import 'package:flutter/services.dart';
+
 class SmartOptimizerScreen extends ConsumerStatefulWidget {
   const SmartOptimizerScreen({super.key});
 
@@ -18,6 +20,21 @@ class SmartOptimizerScreen extends ConsumerStatefulWidget {
 
 class _SmartOptimizerScreenState extends ConsumerState<SmartOptimizerScreen> {
   bool _isCropping = false;
+  bool _isCustomMode = false;
+  late final TextEditingController _customSizeController;
+
+  @override
+  void initState() {
+    super.initState();
+    final state = ref.read(smartOptimizerControllerProvider);
+    _customSizeController = TextEditingController(text: state.targetSizeKB.toString());
+  }
+
+  @override
+  void dispose() {
+    _customSizeController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +44,12 @@ class _SmartOptimizerScreenState extends ConsumerState<SmartOptimizerScreen> {
     final hasFiles = state.selectedPaths.isNotEmpty;
     final hasUnsavedResults = state.results.isNotEmpty;
     final isProcessing = state.isProcessing;
+
+    ref.listen(smartOptimizerControllerProvider, (previous, next) {
+      if (previous?.targetSizeKB != next.targetSizeKB && next.targetSizeKB.toString() != _customSizeController.text) {
+        _customSizeController.text = next.targetSizeKB.toString();
+      }
+    });
 
     return PopScope(
       canPop: !(isProcessing || hasUnsavedResults),
@@ -115,16 +138,49 @@ class _SmartOptimizerScreenState extends ConsumerState<SmartOptimizerScreen> {
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
-              children: [20, 50, 100, 200, 500, 1024].map((size) {
-                return ChoiceChip(
-                  label: Text(size == 1024 ? '1 MB' : '$size KB'),
-                  selected: state.targetSizeKB == size,
+              children: [
+                ...[20, 50, 100, 200, 500, 1024].map((size) {
+                  return ChoiceChip(
+                    label: Text(size == 1024 ? '1 MB' : '$size KB'),
+                    selected: !_isCustomMode && state.targetSizeKB == size,
+                    onSelected: state.isProcessing ? null : (selected) {
+                      if (selected) {
+                        setState(() => _isCustomMode = false);
+                        controller.setTargetSize(size);
+                      }
+                    },
+                  );
+                }),
+                ChoiceChip(
+                  label: const Text('Custom'),
+                  selected: _isCustomMode,
                   onSelected: state.isProcessing ? null : (selected) {
-                    if (selected) controller.setTargetSize(size);
+                    if (selected) {
+                      setState(() => _isCustomMode = true);
+                    }
                   },
-                );
-              }).toList(),
+                ),
+              ],
             ),
+            if (_isCustomMode) ...[
+              const SizedBox(height: 16),
+              TextField(
+                controller: _customSizeController,
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                decoration: const InputDecoration(
+                  labelText: 'Target Size (KB)',
+                  border: OutlineInputBorder(),
+                  suffixText: 'KB',
+                ),
+                onChanged: (val) {
+                  final size = int.tryParse(val);
+                  if (size != null && size > 0) {
+                    controller.setTargetSize(size);
+                  }
+                },
+              ),
+            ],
 
             if (state.isPreviewing)
               const Padding(

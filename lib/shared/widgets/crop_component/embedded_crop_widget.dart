@@ -118,23 +118,24 @@ class _EmbeddedCropWidgetState extends State<EmbeddedCropWidget> {
       children: [
         _buildAspectRatioChips(),
         const SizedBox(height: 16),
-        Container(
-          height: 300,
-          decoration: BoxDecoration(
-            color: Colors.black12,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          clipBehavior: Clip.hardEdge,
-          child: Crop(
-            image: _imageData!,
-            controller: _cropController,
-            onCropped: _handleCroppedData,
-            aspectRatio: _aspectRatio,
-            initialSize: 0.8,
-            baseColor: Colors.transparent,
-            maskColor: Colors.black54,
-            cornerDotBuilder: (size, edgeAlignment) => const DotControl(color: Colors.blue),
-            interactive: true,
+        Expanded(
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.black12,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            clipBehavior: Clip.hardEdge,
+            child: Crop(
+              image: _imageData!,
+              controller: _cropController,
+              onCropped: _handleCroppedData,
+              aspectRatio: _aspectRatio,
+              initialSize: 0.8,
+              baseColor: Colors.transparent,
+              maskColor: Colors.black54,
+              cornerDotBuilder: (size, edgeAlignment) => const DotControl(color: Colors.blue),
+              interactive: true,
+            ),
           ),
         ),
         const SizedBox(height: 16),

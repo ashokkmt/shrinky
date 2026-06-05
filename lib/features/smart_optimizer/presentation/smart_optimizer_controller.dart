@@ -58,7 +58,7 @@ class SmartOptimizerState {
   }) {
     return SmartOptimizerState(
       selectedPaths: selectedPaths ?? this.selectedPaths,
-      croppedPath: clearPreview ? null : (croppedPath ?? this.croppedPath),
+      croppedPath: croppedPath ?? this.croppedPath,
       targetSizeKB: targetSizeKB ?? this.targetSizeKB,
       isProcessing: isProcessing ?? this.isProcessing,
       isPreviewing: isPreviewing ?? this.isPreviewing,
