@@ -8,11 +8,7 @@ class ConverterScreen extends ConsumerWidget {
   const ConverterScreen({super.key});
 
   List<String> _getAvailableFormats(ConverterState state) {
-    const allFormats = ['jpg', 'png', 'webp'];
-    if (state.isHomogeneous && state.sourceFormat.isNotEmpty) {
-      return allFormats.where((f) => f != state.sourceFormat).toList();
-    }
-    return allFormats;
+    return const ['jpg', 'png'];
   }
 
   @override
@@ -23,8 +19,9 @@ class ConverterScreen extends ConsumerWidget {
     final availableFormats = _getAvailableFormats(state);
     final isSameFormat = state.isHomogeneous && state.sourceFormat == state.targetFormat;
     
-    // Ensure the current target format is valid for the UI (if it's the same format, we show the hint instead of the value)
-    String? currentTargetFormat = isSameFormat ? null : state.targetFormat;
+    // The dropdown should always show the target format. 
+    // If it's the same format, we still show it, but the 'Convert' button is disabled and a warning is shown.
+    String? currentTargetFormat = state.targetFormat;
 
     final hasUnsavedResults = state.results.isNotEmpty;
     final isProcessing = state.isProcessing;
@@ -81,7 +78,6 @@ class ConverterScreen extends ConsumerWidget {
                 const SizedBox(width: 16),
                 DropdownButton<String>(
                   value: currentTargetFormat,
-                  hint: isSameFormat ? Text(state.targetFormat.toUpperCase()) : null,
                   items: availableFormats.map((fmt) {
                     return DropdownMenuItem(
                       value: fmt,

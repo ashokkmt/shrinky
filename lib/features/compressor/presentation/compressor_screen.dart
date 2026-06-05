@@ -106,22 +106,42 @@ class CompressorScreen extends ConsumerWidget {
                   ),
                 )
               else
-                Row(
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Text('Quality: '),
-                    Expanded(
-                      child: Slider(
-                        value: state.quality.toDouble(),
-                        min: 5,
-                        max: 100,
-                        divisions: 95,
-                        label: state.quality.toString(),
-                        onChanged: state.isProcessing ? null : (val) {
-                          controller.setQuality(val.toInt());
-                        },
-                      ),
+                    const Text('Quality Presets:', style: TextStyle(fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      children: [30, 50, 75, 90].map((preset) {
+                        return ChoiceChip(
+                          label: Text('$preset%'),
+                          selected: state.quality == preset,
+                          onSelected: state.isProcessing ? null : (selected) {
+                            if (selected) controller.setQuality(preset);
+                          },
+                        );
+                      }).toList(),
                     ),
-                    Text('${state.quality}%'),
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        const Text('Custom: '),
+                        Expanded(
+                          child: Slider(
+                            value: state.quality.toDouble(),
+                            min: 5,
+                            max: 100,
+                            divisions: 95,
+                            label: state.quality.toString(),
+                            onChanged: state.isProcessing ? null : (val) {
+                              controller.setQuality(val.toInt());
+                            },
+                          ),
+                        ),
+                        Text('${state.quality}%'),
+                      ],
+                    ),
                   ],
                 ),
             if (state.isPreviewing)

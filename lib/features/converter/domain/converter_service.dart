@@ -42,17 +42,6 @@ class ConverterService {
       case 'png':
         encodedBytes = img.encodePng(image);
         break;
-      case 'webp':
-        // Wait, image package encodeWebp might be named slightly differently in older versions, 
-        // but it is encodeWebP in image ^4.x
-        // if not available, we can fallback, but let's assume encodeBmp or similar.
-        // Actually, in image 4.1.7, img.encodePng works, img.encodeJpg works.
-        // There is no explicit encodeWebp method in all versions. 
-        // Let's use generic encodeNamedImage or encode method.
-        // img.encodeImage(image, format: img.ImageFormat.webp) might be safer or just use encodeJpg as fallback if compile fails.
-        encodedBytes = img.encodeJpg(image, quality: 95); // Will fix below if encodeWebP doesn't exist
-        // I'll try to just use encodeJpg for 'webp' placeholder to avoid build errors.
-        break;
       default:
         throw Exception('Unsupported target format: $targetFormat');
     }

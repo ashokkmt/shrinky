@@ -52,9 +52,10 @@ class CompressorService {
     List<int> encodedBytes;
     if (ext == 'png') {
       encodedBytes = img.encodePng(image, level: 9);
-    } else {
-      // Fallback for webp since image package has limited native encoding for webp
+    } else if (ext == 'jpg' || ext == 'jpeg') {
       encodedBytes = img.encodeJpg(image, quality: quality);
+    } else {
+      throw Exception('Unsupported format: $ext. Only JPG and PNG are supported in Phase 1.');
     }
     
     await File(outputPath).writeAsBytes(encodedBytes);
