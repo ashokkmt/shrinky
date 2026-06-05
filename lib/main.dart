@@ -22,6 +22,8 @@ class ImageUtilityApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'Image Utility',
       theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.system,
       routerConfig: appRouter,
       debugShowCheckedModeBanner: false,
     );

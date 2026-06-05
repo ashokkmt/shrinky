@@ -85,7 +85,7 @@ class CompressorScreen extends ConsumerWidget {
                 const Padding(
                   padding: EdgeInsets.only(top: 8.0),
                   child: Text(
-                    'Note: PNG files in this batch will be optimized losslessly. Quality slider only applies to JPG/WEBP.',
+                    'Note: PNG files in this batch will be optimized losslessly. Quality slider only applies to JPG.',
                     style: TextStyle(color: Colors.blueGrey, fontSize: 13),
                   ),
                 ),
