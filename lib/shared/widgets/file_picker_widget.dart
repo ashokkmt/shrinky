@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:file_picker/file_picker.dart';
+import 'package:image_picker/image_picker.dart';
 
 class FilePickerWidget extends StatelessWidget {
   final Function(List<String> paths) onFilesSelected;
@@ -12,14 +12,18 @@ class FilePickerWidget extends StatelessWidget {
   });
 
   Future<void> _pickFiles() async {
-    final result = await FilePicker.platform.pickFiles(
-      allowMultiple: allowMultiple,
-      type: FileType.image,
-    );
-
-    if (result != null) {
-      final paths = result.paths.whereType<String>().toList();
-      onFilesSelected(paths);
+    final ImagePicker picker = ImagePicker();
+    
+    if (allowMultiple) {
+      final List<XFile> images = await picker.pickMultiImage();
+      if (images.isNotEmpty) {
+        onFilesSelected(images.map((e) => e.path).toList());
+      }
+    } else {
+      final XFile? image = await picker.pickImage(source: ImageSource.gallery);
+      if (image != null) {
+        onFilesSelected([image.path]);
+      }
     }
   }
 
