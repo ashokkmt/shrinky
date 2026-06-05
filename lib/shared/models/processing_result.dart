@@ -1,5 +1,6 @@
 class ProcessingResult {
   final bool success;
+  final bool skipped;
   final String? outputPath;
   final String? errorMessage;
   final int originalSize;
@@ -7,6 +8,7 @@ class ProcessingResult {
 
   ProcessingResult({
     required this.success,
+    this.skipped = false,
     this.outputPath,
     this.errorMessage,
     this.originalSize = 0,

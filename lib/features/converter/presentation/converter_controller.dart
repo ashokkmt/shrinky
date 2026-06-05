@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:path/path.dart' as path;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../shared/models/processing_result.dart';
 import '../domain/converter_service.dart';
@@ -23,6 +24,25 @@ class ConverterState {
     this.results = const [],
     this.errorMessage,
   });
+
+  bool get isHomogeneous {
+    if (selectedPaths.isEmpty) return false;
+    final firstExt = path.extension(selectedPaths.first).toLowerCase().replaceAll('.', '');
+    final normalizedFirstExt = firstExt == 'jpeg' ? 'jpg' : firstExt;
+    return selectedPaths.every((p) {
+      final ext = path.extension(p).toLowerCase().replaceAll('.', '');
+      return (ext == 'jpeg' ? 'jpg' : ext) == normalizedFirstExt;
+    });
+  }
+
+  String get sourceFormat {
+    if (selectedPaths.isEmpty) return '';
+    if (isHomogeneous) {
+      final ext = path.extension(selectedPaths.first).toLowerCase().replaceAll('.', '');
+      return ext == 'jpeg' ? 'jpg' : ext;
+    }
+    return 'mixed';
+  }
 
   ConverterState copyWith({
     List<String>? selectedPaths,
@@ -54,6 +74,14 @@ class ConverterController extends Notifier<ConverterState> {
 
   void setFiles(List<String> paths) {
     state = state.copyWith(selectedPaths: paths, results: [], clearError: true);
+    // If setting files makes the batch homogeneous, and the current target format is the same as the source,
+    // we should try to change the target format to a valid one so the UI doesn't look broken.
+    if (state.isHomogeneous && state.sourceFormat == state.targetFormat) {
+      final availableFormats = ['jpg', 'png', 'webp'].where((f) => f != state.sourceFormat).toList();
+      if (availableFormats.isNotEmpty) {
+        state = state.copyWith(targetFormat: availableFormats.first);
+      }
+    }
   }
 
   void setFormat(String format) {
@@ -68,37 +96,51 @@ class ConverterController extends Notifier<ConverterState> {
     
     try {
       for (int i = 0; i < state.selectedPaths.length; i++) {
-        final path = state.selectedPaths[i];
-        final file = File(path);
+        final currentPath = state.selectedPaths[i];
+        final file = File(currentPath);
         int originalSize = 0;
         if (file.existsSync()) {
           originalSize = await file.length();
         }
         
-        try {
-          final outputPath = await _service.convertImage(
-            inputPath: path,
-            targetFormat: state.targetFormat,
-          );
-          
-          final outputFile = File(outputPath);
-          int newSize = 0;
-          if (outputFile.existsSync()) {
-            newSize = await outputFile.length();
-          }
+        final ext = path.extension(currentPath).toLowerCase().replaceAll('.', '');
+        final normalizedExt = ext == 'jpeg' ? 'jpg' : ext;
 
+        if (normalizedExt == state.targetFormat) {
+          // Skip same-format
           currentResults.add(ProcessingResult(
             success: true,
-            outputPath: outputPath,
+            skipped: true,
+            outputPath: currentPath,
             originalSize: originalSize,
-            newSize: newSize,
+            newSize: originalSize,
           ));
-        } catch (e) {
-          currentResults.add(ProcessingResult(
-            success: false,
-            errorMessage: 'Failed to convert: $e',
-            originalSize: originalSize,
-          ));
+        } else {
+          try {
+            final outputPath = await _service.convertImage(
+              inputPath: currentPath,
+              targetFormat: state.targetFormat,
+            );
+            
+            final outputFile = File(outputPath);
+            int newSize = 0;
+            if (outputFile.existsSync()) {
+              newSize = await outputFile.length();
+            }
+
+            currentResults.add(ProcessingResult(
+              success: true,
+              outputPath: outputPath,
+              originalSize: originalSize,
+              newSize: newSize,
+            ));
+          } catch (e) {
+            currentResults.add(ProcessingResult(
+              success: false,
+              errorMessage: 'Failed to convert: $e',
+              originalSize: originalSize,
+            ));
+          }
         }
         
         state = state.copyWith(
