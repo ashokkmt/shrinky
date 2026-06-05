@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../shared/models/processing_result.dart';
 import '../domain/converter_service.dart';
 
-final converterControllerProvider = NotifierProvider<ConverterController, ConverterState>(() {
+final converterControllerProvider = NotifierProvider.autoDispose<ConverterController, ConverterState>(() {
   return ConverterController();
 });
 
@@ -74,14 +74,7 @@ class ConverterController extends Notifier<ConverterState> {
 
   void setFiles(List<String> paths) {
     state = state.copyWith(selectedPaths: paths, results: [], clearError: true);
-    // If setting files makes the batch homogeneous, and the current target format is the same as the source,
-    // we should try to change the target format to a valid one so the UI doesn't look broken.
-    if (state.isHomogeneous && state.sourceFormat == state.targetFormat) {
-      final availableFormats = ['jpg', 'png', 'webp'].where((f) => f != state.sourceFormat).toList();
-      if (availableFormats.isNotEmpty) {
-        state = state.copyWith(targetFormat: availableFormats.first);
-      }
-    }
+    // Removed auto-switching of target format so the UI can detect the conflict and show the message.
   }
 
   void setFormat(String format) {

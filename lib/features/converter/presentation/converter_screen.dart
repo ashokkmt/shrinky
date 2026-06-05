@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'converter_controller.dart';
@@ -22,16 +21,47 @@ class ConverterScreen extends ConsumerWidget {
     final controller = ref.read(converterControllerProvider.notifier);
     
     final availableFormats = _getAvailableFormats(state);
+    final isSameFormat = state.isHomogeneous && state.sourceFormat == state.targetFormat;
     
-    // Ensure the current target format is valid for the UI, or fallback
-    String currentTargetFormat = state.targetFormat;
-    if (!availableFormats.contains(currentTargetFormat) && availableFormats.isNotEmpty) {
-      currentTargetFormat = availableFormats.first;
-      // Note: the controller also handles this internally when files are selected, 
-      // but this ensures UI consistency if there's a frame lag.
-    }
+    // Ensure the current target format is valid for the UI (if it's the same format, we show the hint instead of the value)
+    String? currentTargetFormat = isSameFormat ? null : state.targetFormat;
 
-    return Scaffold(
+    final hasUnsavedResults = state.results.isNotEmpty;
+    final isProcessing = state.isProcessing;
+
+    return PopScope(
+      canPop: !(isProcessing || hasUnsavedResults),
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+
+        final String title = isProcessing ? 'Cancel Processing?' : 'Discard Results?';
+        final String content = isProcessing 
+            ? 'Processing is still running.\n\nLeaving now will cancel the operation.\nDo you want to leave?'
+            : 'You have generated results that have not been saved.\n\nLeaving now will discard them.\nDo you want to leave?';
+
+        final bool shouldPop = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(title),
+            content: Text(content),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                child: const Text('Stay'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(true),
+                child: const Text('Leave'),
+              ),
+            ],
+          ),
+        ) ?? false;
+
+        if (shouldPop && context.mounted) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: Scaffold(
       appBar: AppBar(title: const Text('Converter')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -51,6 +81,7 @@ class ConverterScreen extends ConsumerWidget {
                 const SizedBox(width: 16),
                 DropdownButton<String>(
                   value: currentTargetFormat,
+                  hint: isSameFormat ? Text(state.targetFormat.toUpperCase()) : null,
                   items: availableFormats.map((fmt) {
                     return DropdownMenuItem(
                       value: fmt,
@@ -69,7 +100,15 @@ class ConverterScreen extends ConsumerWidget {
                 'Selected: ${state.selectedPaths.length} images (Source: ${state.sourceFormat.toUpperCase()})',
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
-              if (!state.isHomogeneous)
+              if (isSameFormat)
+                const Padding(
+                  padding: EdgeInsets.only(top: 8.0),
+                  child: Text(
+                    'Source and target formats are the same. Use Compressor to reduce file size.',
+                    style: TextStyle(color: Colors.red, fontSize: 13, fontWeight: FontWeight.bold),
+                  ),
+                )
+              else if (!state.isHomogeneous)
                 const Padding(
                   padding: EdgeInsets.only(top: 8.0),
                   child: Text(
@@ -129,7 +168,7 @@ class ConverterScreen extends ConsumerWidget {
                         }
                       },
                       icon: const Icon(Icons.save),
-                      label: const Text('Save Converted'),
+                      label: const Text('Save'),
                     ),
                   ),
                   const SizedBox(width: 16),
@@ -145,7 +184,7 @@ class ConverterScreen extends ConsumerWidget {
                         }
                       },
                       icon: const Icon(Icons.share),
-                      label: const Text('Share Converted'),
+                      label: const Text('Share'),
                     ),
                   ),
                 ],
@@ -153,7 +192,7 @@ class ConverterScreen extends ConsumerWidget {
             ],
             const SizedBox(height: 16),
             ElevatedButton(
-              onPressed: (state.selectedPaths.isEmpty || state.isProcessing)
+              onPressed: (state.selectedPaths.isEmpty || state.isProcessing || isSameFormat)
                   ? null
                   : () => controller.processImages(),
               child: const Text('Convert'),
@@ -161,6 +200,6 @@ class ConverterScreen extends ConsumerWidget {
           ],
         ),
       ),
-    );
+    ));
   }
 }

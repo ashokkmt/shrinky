@@ -3,7 +3,7 @@ import '../../features/home/presentation/home_screen.dart';
 import '../../features/converter/presentation/converter_screen.dart';
 import '../../features/compressor/presentation/compressor_screen.dart';
 import '../../features/resizer/presentation/resizer_screen.dart';
-import '../../features/gov_form/presentation/gov_form_screen.dart';
+import '../../features/smart_optimizer/presentation/smart_optimizer_screen.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
@@ -25,8 +25,8 @@ final appRouter = GoRouter(
       builder: (context, state) => const ResizerScreen(),
     ),
     GoRoute(
-      path: '/gov-form',
-      builder: (context, state) => const GovFormScreen(),
+      path: '/smart-optimizer',
+      builder: (context, state) => const SmartOptimizerScreen(),
     ),
   ],
 );

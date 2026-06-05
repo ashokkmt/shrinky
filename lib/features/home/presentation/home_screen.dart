@@ -36,9 +36,9 @@ class HomeScreen extends StatelessWidget {
           ),
           _buildFeatureCard(
             context: context,
-            title: 'Gov Form',
-            icon: Icons.account_balance,
-            route: '/gov-form',
+            title: 'Smart Optimizer',
+            icon: Icons.auto_awesome,
+            route: '/smart-optimizer',
           ),
         ],
       ),
