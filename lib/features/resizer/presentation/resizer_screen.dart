@@ -7,6 +7,8 @@ import '../../../shared/utils/file_utils.dart';
 import '../../../shared/widgets/comparison_card.dart';
 import '../../../shared/widgets/crop_component/embedded_crop_widget.dart';
 import '../../../shared/models/processing_result.dart';
+import '../../../shared/widgets/error_message_widget.dart';
+import '../../../shared/widgets/processing_progress_widget.dart';
 import 'package:path/path.dart' as path;
 
 class ResizerScreen extends ConsumerStatefulWidget {
@@ -230,14 +232,16 @@ class _ResizerScreenState extends ConsumerState<ResizerScreen> {
 
               if (state.errorMessage != null) ...[
                 const SizedBox(height: 16),
-                Text(state.errorMessage!, style: const TextStyle(color: Colors.red)),
+                ErrorMessageWidget(errorMessage: state.errorMessage!),
               ],
 
               if (state.isProcessing) ...[
                 const SizedBox(height: 16),
-                LinearProgressIndicator(value: state.progress),
-                const SizedBox(height: 8),
-                Text('${(state.progress * 100).toStringAsFixed(0)}%'),
+                ProcessingProgressWidget(
+                  completedProgress: state.progress,
+                  totalItems: state.selectedPaths.length,
+                  statusText: state.selectedPaths.length > 1 ? 'Resizing batch (${state.selectedPaths.length} items)...' : 'Resizing image...',
+                ),
               ],
 
               if (state.results.isNotEmpty && !state.isProcessing) ...[

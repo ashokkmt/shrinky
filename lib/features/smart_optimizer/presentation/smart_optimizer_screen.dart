@@ -8,7 +8,8 @@ import '../../../shared/utils/file_utils.dart';
 import '../../../shared/widgets/comparison_card.dart';
 import '../../../shared/widgets/crop_component/embedded_crop_widget.dart';
 import '../../../shared/models/processing_result.dart';
-
+import '../../../shared/widgets/error_message_widget.dart';
+import '../../../shared/widgets/processing_progress_widget.dart';
 import 'package:flutter/services.dart';
 
 class SmartOptimizerScreen extends ConsumerStatefulWidget {
@@ -202,13 +203,15 @@ class _SmartOptimizerScreenState extends ConsumerState<SmartOptimizerScreen> {
 
             if (state.errorMessage != null) ...[
               const SizedBox(height: 16),
-              Text(state.errorMessage!, style: const TextStyle(color: Colors.red)),
+              ErrorMessageWidget(errorMessage: state.errorMessage!),
             ],
 
             if (state.isProcessing) ...[
-              LinearProgressIndicator(value: state.progress),
-              const SizedBox(height: 8),
-              Text('${(state.progress * 100).toStringAsFixed(0)}%'),
+              ProcessingProgressWidget(
+                completedProgress: state.progress,
+                totalItems: state.selectedPaths.length,
+                statusText: state.selectedPaths.length > 1 ? 'Optimizing batch (${state.selectedPaths.length} items)...' : 'Optimizing size...',
+              ),
             ],
 
             if (hasFiles && (state.previewResult != null || state.results.isNotEmpty)) ...[
