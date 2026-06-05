@@ -5,12 +5,22 @@ import 'package:path/path.dart' as path;
 import 'smart_optimizer_controller.dart';
 import '../../../shared/widgets/file_picker_widget.dart';
 import '../../../shared/utils/file_utils.dart';
+import '../../../shared/widgets/comparison_card.dart';
+import '../../../shared/widgets/crop_component/embedded_crop_widget.dart';
+import '../../../shared/models/processing_result.dart';
 
-class SmartOptimizerScreen extends ConsumerWidget {
+class SmartOptimizerScreen extends ConsumerStatefulWidget {
   const SmartOptimizerScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SmartOptimizerScreen> createState() => _SmartOptimizerScreenState();
+}
+
+class _SmartOptimizerScreenState extends ConsumerState<SmartOptimizerScreen> {
+  bool _isCropping = false;
+
+  @override
+  Widget build(BuildContext context) {
     final state = ref.watch(smartOptimizerControllerProvider);
     final controller = ref.read(smartOptimizerControllerProvider.notifier);
 
@@ -52,22 +62,51 @@ class SmartOptimizerScreen extends ConsumerWidget {
       },
       child: Scaffold(
       appBar: AppBar(title: const Text('Smart Optimizer')),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
+      body: _isCropping && hasFiles
+        ? Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: EmbeddedCropWidget(
+              sourcePath: state.croppedPath ?? state.selectedPaths.first,
+              onCropApplied: (path) {
+                controller.setCroppedPath(path);
+                setState(() => _isCropping = false);
+              },
+              onCancel: () {
+                setState(() => _isCropping = false);
+              },
+            ),
+          )
+        : Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
             FilePickerWidget(
-              allowMultiple: true,
+              allowMultiple: false, // Smart Optimizer supports single image only
               onFilesSelected: (paths) {
                 controller.setFiles(paths);
               },
             ),
             if (hasFiles) ...[
               const SizedBox(height: 16),
-              Text(
-                'Selected: ${state.selectedPaths.length} images',
-                style: const TextStyle(fontWeight: FontWeight.bold),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Image selected',
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: isProcessing ? null : () {
+                      setState(() => _isCropping = true);
+                    },
+                    icon: const Icon(Icons.crop),
+                    label: const Text('Crop'),
+                  ),
+                ],
               ),
             ],
             
@@ -94,27 +133,6 @@ class SmartOptimizerScreen extends ConsumerWidget {
               )
             else if (state.previewResult != null && !state.isProcessing && state.results.isEmpty) ...[
               const SizedBox(height: 16),
-              const Text('Preview (First Image):', style: TextStyle(fontWeight: FontWeight.bold)),
-              Container(
-                margin: const EdgeInsets.only(top: 8, bottom: 8),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.blueGrey.withAlpha(25),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Original Format: ${path.extension(state.selectedPaths.first).toUpperCase()}'),
-                    Text('Original Size: ${(state.previewResult!.originalSize / 1024).toStringAsFixed(1)} KB'),
-                    const Divider(),
-                    Text('Final Format: ${state.previewFinalFormat?.toUpperCase()}', style: const TextStyle(fontWeight: FontWeight.bold)),
-                    Text('Final Size: ${(state.previewResult!.newSize / 1024).toStringAsFixed(1)} KB', style: const TextStyle(fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 4),
-                    Text('Method: ${state.previewOptimizationMethod}', style: const TextStyle(fontSize: 12, fontStyle: FontStyle.italic)),
-                  ],
-                ),
-              ),
               if (state.previewResult!.outputPath != null)
                 Expanded(
                   child: Image.file(
@@ -137,13 +155,45 @@ class SmartOptimizerScreen extends ConsumerWidget {
               Text('${(state.progress * 100).toStringAsFixed(0)}%'),
             ],
 
+            if (hasFiles && (state.previewResult != null || state.results.isNotEmpty)) ...[
+              Builder(builder: (context) {
+                final displayResult = state.results.isNotEmpty 
+                    ? state.results.cast<ProcessingResult?>().firstWhere((r) => r != null && r.success, orElse: () => null)
+                    : state.previewResult;
+                
+                if (displayResult == null) return const SizedBox.shrink();
+                
+                return ComparisonCard(
+                  originalSize: displayResult.originalSize,
+                  newSize: displayResult.newSize,
+                  originalFormat: path.extension(state.selectedPaths.first).replaceAll('.', ''),
+                  newFormat: state.previewFinalFormat ?? '',
+                );
+              }),
+              const SizedBox(height: 8),
+              if (state.previewOptimizationMethod != null)
+                Text(
+                  'Method: ${state.previewOptimizationMethod}', 
+                  style: const TextStyle(fontSize: 12, fontStyle: FontStyle.italic),
+                  textAlign: TextAlign.center,
+                ),
+              const SizedBox(height: 16),
+            ],
+
+            ElevatedButton(
+              onPressed: (state.selectedPaths.isEmpty || state.isProcessing)
+                  ? null
+                  : () => controller.processImages(),
+              child: const Text('Optimize to Target Size'),
+            ),
+
             if (state.results.isNotEmpty && !state.isProcessing) ...[
+              const SizedBox(height: 16),
               Builder(
                 builder: (context) {
-                  final processedCount = state.results.where((r) => r.success).length;
-                  return Text(
-                    'Optimized: $processedCount images',
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  return const Text(
+                    'Optimization Complete',
+                    style: TextStyle(fontWeight: FontWeight.bold),
                   );
                 },
               ),
@@ -189,14 +239,6 @@ class SmartOptimizerScreen extends ConsumerWidget {
                 ],
               ),
             ],
-
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: (state.selectedPaths.isEmpty || state.isProcessing)
-                  ? null
-                  : () => controller.processImages(),
-              child: const Text('Optimize to Target Size'),
-            ),
           ],
         ),
       ),

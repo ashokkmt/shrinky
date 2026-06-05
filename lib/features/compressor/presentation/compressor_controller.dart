@@ -84,7 +84,12 @@ class CompressorController extends Notifier<CompressorState> {
   }
 
   void setQuality(int quality) {
-    state = state.copyWith(quality: quality, results: []);
+    state = state.copyWith(
+      quality: quality, 
+      results: [],
+      clearError: true,
+      clearPreview: true, // Stale result policy
+    );
     _debounceTimer?.cancel();
     _debounceTimer = Timer(const Duration(milliseconds: 500), () {
       _generatePreview();

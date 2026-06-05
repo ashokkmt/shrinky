@@ -3,12 +3,12 @@ import 'package:gal/gal.dart';
 
 class FileUtils {
   static Future<void> shareFile(String filePath) async {
-    await Share.shareXFiles([XFile(filePath)]);
+    await SharePlus.instance.share(ShareParams(files: [XFile(filePath)]));
   }
 
   static Future<void> shareFiles(List<String> filePaths) async {
     final xFiles = filePaths.map((p) => XFile(p)).toList();
-    await Share.shareXFiles(xFiles);
+    await SharePlus.instance.share(ShareParams(files: xFiles));
   }
 
   static Future<void> saveFilesToDownloads(List<String> filePaths) async {

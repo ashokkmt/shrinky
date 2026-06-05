@@ -10,6 +10,7 @@ final smartOptimizerControllerProvider = NotifierProvider.autoDispose<SmartOptim
 
 class SmartOptimizerState {
   final List<String> selectedPaths;
+  final String? croppedPath;
   final int targetSizeKB;
   final bool isProcessing;
   final bool isPreviewing;
@@ -24,6 +25,7 @@ class SmartOptimizerState {
 
   SmartOptimizerState({
     this.selectedPaths = const [],
+    this.croppedPath,
     this.targetSizeKB = 200,
     this.isProcessing = false,
     this.isPreviewing = false,
@@ -39,6 +41,7 @@ class SmartOptimizerState {
 
   SmartOptimizerState copyWith({
     List<String>? selectedPaths,
+    String? croppedPath,
     int? targetSizeKB,
     bool? isProcessing,
     bool? isPreviewing,
@@ -55,6 +58,7 @@ class SmartOptimizerState {
   }) {
     return SmartOptimizerState(
       selectedPaths: selectedPaths ?? this.selectedPaths,
+      croppedPath: clearPreview ? null : (croppedPath ?? this.croppedPath),
       targetSizeKB: targetSizeKB ?? this.targetSizeKB,
       isProcessing: isProcessing ?? this.isProcessing,
       isPreviewing: isPreviewing ?? this.isPreviewing,
@@ -92,27 +96,42 @@ class SmartOptimizerController extends Notifier<SmartOptimizerState> {
   }
 
   void setTargetSize(int sizeKB) {
-    state = state.copyWith(targetSizeKB: sizeKB, results: []);
+    state = state.copyWith(
+      targetSizeKB: sizeKB, 
+      results: [],
+      clearError: true,
+      clearPreview: true, // Stale result policy: clear preview on parameter change
+    );
     _debounceTimer?.cancel();
     _debounceTimer = Timer(const Duration(milliseconds: 500), () {
       _generatePreview();
     });
   }
 
+  void setCroppedPath(String path) {
+    state = state.copyWith(
+      croppedPath: path,
+      results: [],
+      clearError: true,
+      clearPreview: true, // Stale result policy: clear preview on crop
+    );
+    _generatePreview();
+  }
+
   Future<void> _generatePreview() async {
     if (state.selectedPaths.isEmpty) return;
     
-    final firstPath = state.selectedPaths.first;
+    final sourcePath = state.croppedPath ?? state.selectedPaths.first;
     state = state.copyWith(isPreviewing: true);
 
     try {
-      final file = File(firstPath);
+      final file = File(sourcePath);
       int originalSize = 0;
       if (file.existsSync()) {
         originalSize = await file.length();
       }
 
-      final result = await _optimizerService.optimizeToTargetSize(firstPath, state.targetSizeKB);
+      final result = await _optimizerService.optimizeToTargetSize(sourcePath, state.targetSizeKB);
 
       int newSize = 0;
       final outputFile = File(result.outputPath);
@@ -160,7 +179,8 @@ class SmartOptimizerController extends Notifier<SmartOptimizerState> {
         }
 
         try {
-          final result = await _optimizerService.optimizeToTargetSize(currentPath, state.targetSizeKB);
+          final sourcePath = state.croppedPath ?? currentPath;
+          final result = await _optimizerService.optimizeToTargetSize(sourcePath, state.targetSizeKB);
 
           int newSize = 0;
           final outputFile = File(result.outputPath);

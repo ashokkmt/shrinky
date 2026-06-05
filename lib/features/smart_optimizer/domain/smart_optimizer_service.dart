@@ -157,7 +157,7 @@ class SmartOptimizerService {
       optimizationMethod = 'Aggressive Dimension + Quality Reduction';
     }
 
-    final outputPath = path.join(tempDirPath, '${fileName}_optimized.${finalFormat}');
+    final outputPath = path.join(tempDirPath, '${fileName}_optimized.$finalFormat');
     await File(outputPath).writeAsBytes(bestBytes);
 
     return {

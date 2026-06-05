@@ -78,7 +78,7 @@ class ConverterController extends Notifier<ConverterState> {
   }
 
   void setFormat(String format) {
-    state = state.copyWith(targetFormat: format);
+    state = state.copyWith(targetFormat: format, results: [], clearError: true);
   }
 
   Future<void> processImages() async {

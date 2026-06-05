@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'converter_controller.dart';
 import '../../../shared/widgets/file_picker_widget.dart';
 import '../../../shared/utils/file_utils.dart';
+import '../../../shared/widgets/comparison_card.dart';
+import '../../../shared/models/processing_result.dart';
 
 class ConverterScreen extends ConsumerWidget {
   const ConverterScreen({super.key});
@@ -135,10 +137,27 @@ class ConverterScreen extends ConsumerWidget {
                 builder: (context) {
                   final processedCount = state.results.where((r) => r.success && !r.skipped).length;
                   final skippedCount = state.results.where((r) => r.skipped).length;
-                  return Text(
-                    'Processed: $processedCount images' + 
-                    (skippedCount > 0 ? ' (Skipped: $skippedCount)' : ''),
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  final firstSuccess = state.results.cast<ProcessingResult?>().firstWhere(
+                        (r) => r != null && r.success && !r.skipped,
+                        orElse: () => null,
+                      );
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (firstSuccess != null) ...[
+                        ComparisonCard(
+                          originalSize: firstSuccess.originalSize,
+                          newSize: firstSuccess.newSize,
+                          originalFormat: state.sourceFormat,
+                          newFormat: state.targetFormat,
+                        ),
+                        const SizedBox(height: 16),
+                      ],
+                      Text(
+                        'Processed: $processedCount images${skippedCount > 0 ? ' (Skipped: $skippedCount)' : ''}',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ],
                   );
                 },
               ),
@@ -154,13 +173,17 @@ class ConverterScreen extends ConsumerWidget {
                             .toList();
                         if (validPaths.isNotEmpty) {
                           await FileUtils.saveFilesToDownloads(validPaths);
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Saved ${validPaths.length} images to Gallery')),
-                          );
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text('Saved ${validPaths.length} images to Gallery')),
+                            );
+                          }
                         } else {
-                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('No new images to save.')),
-                          );
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('No new images to save.')),
+                            );
+                          }
                         }
                       },
                       icon: const Icon(Icons.save),

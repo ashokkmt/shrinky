@@ -4,6 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'compressor_controller.dart';
 import '../../../shared/widgets/file_picker_widget.dart';
 import '../../../shared/utils/file_utils.dart';
+import '../../../shared/widgets/comparison_card.dart';
+import '../../../shared/models/processing_result.dart';
+import 'package:path/path.dart' as path;
 
 class CompressorScreen extends ConsumerWidget {
   const CompressorScreen({super.key});
@@ -91,7 +94,7 @@ class CompressorScreen extends ConsumerWidget {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: Colors.blueGrey.withOpacity(0.1),
+                    color: Colors.blueGrey.withAlpha(25),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Column(
@@ -151,10 +154,6 @@ class CompressorScreen extends ConsumerWidget {
               )
             else if (state.previewResult != null && !state.isProcessing && state.results.isEmpty) ...[
               const SizedBox(height: 16),
-              const Text('Preview (First Image):', style: TextStyle(fontWeight: FontWeight.bold)),
-              Text('Original Size: ${(state.previewResult!.originalSize / 1024).toStringAsFixed(1)} KB'),
-              Text('New Size: ${(state.previewResult!.newSize / 1024).toStringAsFixed(1)} KB'),
-              const SizedBox(height: 8),
               if (state.previewResult!.outputPath != null)
                 Expanded(
                   child: Image.file(
@@ -187,6 +186,35 @@ class CompressorScreen extends ConsumerWidget {
                   );
                 },
               ),
+              const SizedBox(height: 16),
+            ],
+
+            if (hasFiles && (state.previewResult != null || state.results.isNotEmpty)) ...[
+              Builder(builder: (context) {
+                final displayResult = state.results.isNotEmpty 
+                    ? state.results.cast<ProcessingResult?>().firstWhere((r) => r != null && r.success, orElse: () => null)
+                    : state.previewResult;
+                
+                if (displayResult == null) return const SizedBox.shrink();
+                
+                return ComparisonCard(
+                  originalSize: displayResult.originalSize,
+                  newSize: displayResult.newSize,
+                  originalFormat: path.extension(state.selectedPaths.first).replaceAll('.', ''),
+                  newFormat: path.extension(displayResult.outputPath ?? state.selectedPaths.first).replaceAll('.', ''),
+                );
+              }),
+              const SizedBox(height: 16),
+            ],
+
+            ElevatedButton(
+              onPressed: (state.selectedPaths.isEmpty || state.isProcessing)
+                  ? null
+                  : () => controller.processImages(),
+              child: Text(state.isOnlyPng ? 'Optimize PNG' : 'Compress'),
+            ),
+
+            if (state.results.isNotEmpty && !state.isProcessing) ...[
               const SizedBox(height: 16),
               Row(
                 children: [
@@ -229,14 +257,6 @@ class CompressorScreen extends ConsumerWidget {
                 ],
               ),
             ],
-
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: (state.selectedPaths.isEmpty || state.isProcessing)
-                  ? null
-                  : () => controller.processImages(),
-              child: Text(state.isOnlyPng ? 'Optimize PNG' : 'Compress'),
-            ),
           ],
         ),
       ),
