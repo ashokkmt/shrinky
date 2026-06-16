@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:app/features/editor/presentation/providers/editor_provider.dart';
-import 'package:app/features/editor/presentation/providers/editor_state_models.dart';
-import 'package:app/features/editor/presentation/tools/compress_panel.dart';
-import 'package:app/features/editor/presentation/tools/resize_panel.dart';
-import 'package:app/features/editor/presentation/tools/edit_panel.dart';
+import 'package:shrinky/features/editor/presentation/providers/editor_provider.dart';
+import 'package:shrinky/features/editor/presentation/providers/editor_state_models.dart';
+import 'package:shrinky/features/editor/presentation/tools/compress_panel.dart';
+import 'package:shrinky/features/editor/presentation/tools/resize_panel.dart';
+import 'package:shrinky/features/editor/presentation/tools/edit_panel.dart';
 
 class ToolsPanel extends ConsumerWidget {
   const ToolsPanel({super.key});

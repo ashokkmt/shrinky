@@ -1,7 +1,7 @@
 import 'dart:io';
-import 'package:app/core/telemetry/telemetry_config.dart';
-import 'package:app/core/telemetry/telemetry.dart';
-import 'package:app/core/telemetry/telemetry_event.dart';
+import 'package:shrinky/core/telemetry/telemetry_config.dart';
+import 'package:shrinky/core/telemetry/telemetry.dart';
+import 'package:shrinky/core/telemetry/telemetry_event.dart';
 import 'dart:developer' as developer;
 
 class EditorTelemetry {

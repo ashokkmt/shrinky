@@ -8,287 +8,226 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
 part 'editor.freezed.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`
+            // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`
 
-// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<EditorEngine>>
-abstract class EditorEngine implements RustOpaqueInterface {
-  Future<ApplyMetrics> applyOperations({
-    required List<EditOperation> operations,
-    required bool isExport,
-  });
 
-  LoadMetrics? get loadMetrics;
+            
+
+            
+                // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<EditorEngine>>
+                abstract class EditorEngine implements RustOpaqueInterface {
+                     Future<ApplyMetrics>  applyOperations({required List<EditOperation> operations , required bool isExport });
+
+
+ LoadMetrics? get loadMetrics;
+
 
   set loadMetrics(LoadMetrics? loadMetrics);
 
-  static (int, int) calculateDimensions({
-    required int originalWidth,
-    required int originalHeight,
-    required List<EditOperation> operations,
-  }) => RustLib.instance.api.crateApiEditorEditorEngineCalculateDimensions(
-    originalWidth: originalWidth,
-    originalHeight: originalHeight,
-    operations: operations,
-  );
 
-  Future<ProcessedImage> encodeAvif({required double quality});
+static (int,int)  calculateDimensions({required int originalWidth , required int originalHeight , required List<EditOperation> operations })=>RustLib.instance.api.crateApiEditorEditorEngineCalculateDimensions(originalWidth: originalWidth, originalHeight: originalHeight, operations: operations);
 
-  Future<ProcessedImage> encodeMozjpeg({required double quality});
 
-  Future<ProcessedImage> encodeOxipng();
+ Future<ProcessedImage>  encodeAvif({required double quality });
 
-  Future<ProcessedImage> encodeTargetSize({
-    required ImageCodec codec,
-    required BigInt targetBytes,
-  });
 
-  Future<ProcessedImage> encodeWebp({required double quality});
+ Future<ProcessedImage>  encodeMozjpeg({required double quality });
 
-  int getHeight();
 
-  Future<LoadMetrics?> getLoadMetrics();
+ Future<ProcessedImage>  encodeOxipng();
 
-  Future<double> getProxyScaleFactor();
 
-  int getWidth();
+ Future<ProcessedImage>  encodeTargetSize({required ImageCodec codec , required BigInt targetBytes });
 
-  static Future<EditorEngine> loadFromPath({required String path}) =>
-      RustLib.instance.api.crateApiEditorEditorEngineLoadFromPath(path: path);
-}
 
-class ApplyMetrics {
-  final PlatformInt64 applyEditsMs;
-  final PlatformInt64 cropMs;
-  final PlatformInt64 rotateMs;
-  final PlatformInt64 flipMs;
-  final PlatformInt64 straightenMs;
-  final PlatformInt64 resizeMs;
-  final PlatformInt64 cloneOriginalMs;
-  final String? resizeFilterType;
-  final String? resizeSourceDimensions;
-  final String? resizeTargetDimensions;
+ Future<ProcessedImage>  encodeWebp({required double quality });
 
-  const ApplyMetrics({
-    required this.applyEditsMs,
-    required this.cropMs,
-    required this.rotateMs,
-    required this.flipMs,
-    required this.straightenMs,
-    required this.resizeMs,
-    required this.cloneOriginalMs,
-    this.resizeFilterType,
-    this.resizeSourceDimensions,
-    this.resizeTargetDimensions,
-  });
 
-  @override
-  int get hashCode =>
-      applyEditsMs.hashCode ^
-      cropMs.hashCode ^
-      rotateMs.hashCode ^
-      flipMs.hashCode ^
-      straightenMs.hashCode ^
-      resizeMs.hashCode ^
-      cloneOriginalMs.hashCode ^
-      resizeFilterType.hashCode ^
-      resizeSourceDimensions.hashCode ^
-      resizeTargetDimensions.hashCode;
+ int  getHeight();
 
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ApplyMetrics &&
-          runtimeType == other.runtimeType &&
-          applyEditsMs == other.applyEditsMs &&
-          cropMs == other.cropMs &&
-          rotateMs == other.rotateMs &&
-          flipMs == other.flipMs &&
-          straightenMs == other.straightenMs &&
-          resizeMs == other.resizeMs &&
-          cloneOriginalMs == other.cloneOriginalMs &&
-          resizeFilterType == other.resizeFilterType &&
-          resizeSourceDimensions == other.resizeSourceDimensions &&
-          resizeTargetDimensions == other.resizeTargetDimensions;
-}
+
+ Future<LoadMetrics?>  getLoadMetrics();
+
+
+ Future<double>  getProxyScaleFactor();
+
+
+ int  getWidth();
+
+
+static Future<EditorEngine>  loadFromPath({required String path })=>RustLib.instance.api.crateApiEditorEditorEngineLoadFromPath(path: path);
+
+
+
+                    
+                }
+                
+
+class ApplyMetrics  {
+                final PlatformInt64 applyEditsMs;
+final PlatformInt64 cropMs;
+final PlatformInt64 rotateMs;
+final PlatformInt64 flipMs;
+final PlatformInt64 straightenMs;
+final PlatformInt64 resizeMs;
+final PlatformInt64 cloneOriginalMs;
+final String? resizeFilterType;
+final String? resizeSourceDimensions;
+final String? resizeTargetDimensions;
+
+                const ApplyMetrics({required this.applyEditsMs ,required this.cropMs ,required this.rotateMs ,required this.flipMs ,required this.straightenMs ,required this.resizeMs ,required this.cloneOriginalMs ,this.resizeFilterType ,this.resizeSourceDimensions ,this.resizeTargetDimensions ,});
+
+                
+                
+
+                
+        @override
+        int get hashCode => applyEditsMs.hashCode^cropMs.hashCode^rotateMs.hashCode^flipMs.hashCode^straightenMs.hashCode^resizeMs.hashCode^cloneOriginalMs.hashCode^resizeFilterType.hashCode^resizeSourceDimensions.hashCode^resizeTargetDimensions.hashCode;
+        
+
+                
+        @override
+        bool operator ==(Object other) =>
+            identical(this, other) ||
+            other is ApplyMetrics &&
+                runtimeType == other.runtimeType
+                && applyEditsMs == other.applyEditsMs&& cropMs == other.cropMs&& rotateMs == other.rotateMs&& flipMs == other.flipMs&& straightenMs == other.straightenMs&& resizeMs == other.resizeMs&& cloneOriginalMs == other.cloneOriginalMs&& resizeFilterType == other.resizeFilterType&& resizeSourceDimensions == other.resizeSourceDimensions&& resizeTargetDimensions == other.resizeTargetDimensions;
+        
+            }
 
 @freezed
-sealed class EditOperation with _$EditOperation {
-  const EditOperation._();
+                sealed class EditOperation with _$EditOperation  {
+                    const EditOperation._();
 
-  const factory EditOperation.crop({
-    required int x,
-    required int y,
-    required int width,
-    required int height,
-  }) = EditOperation_Crop;
-  const factory EditOperation.resize({
-    required int width,
-    required int height,
-  }) = EditOperation_Resize;
-  const factory EditOperation.rotate({required int degrees}) =
-      EditOperation_Rotate;
-  const factory EditOperation.straighten({required double degrees}) =
-      EditOperation_Straighten;
-  const factory EditOperation.flip({
-    required bool horizontal,
-    required bool vertical,
-  }) = EditOperation_Flip;
-}
+                     const factory EditOperation.crop({   required int x ,  required int y ,  required int width ,  required int height , }) = EditOperation_Crop;
+ const factory EditOperation.resize({   required int width ,  required int height , }) = EditOperation_Resize;
+ const factory EditOperation.rotate({   required int degrees , }) = EditOperation_Rotate;
+ const factory EditOperation.straighten({   required double degrees , }) = EditOperation_Straighten;
+ const factory EditOperation.flip({   required bool horizontal ,  required bool vertical , }) = EditOperation_Flip;
 
-enum ImageCodec { mozJpeg, oxiPng, webP, avif }
+                    
 
-class LoadMetrics {
-  final PlatformInt64 fileReadMs;
-  final PlatformInt64 jpegDecodeMs;
-  final PlatformInt64 exifParseMs;
-  final PlatformInt64 originalImageInitMs;
-  final PlatformInt64 proxyGenerationMs;
+                    
+                }
 
-  const LoadMetrics({
-    required this.fileReadMs,
-    required this.jpegDecodeMs,
-    required this.exifParseMs,
-    required this.originalImageInitMs,
-    required this.proxyGenerationMs,
-  });
+enum ImageCodec {
+                    mozJpeg,
+oxiPng,
+webP,
+avif,
+                    ;
+                    
+                }
 
-  @override
-  int get hashCode =>
-      fileReadMs.hashCode ^
-      jpegDecodeMs.hashCode ^
-      exifParseMs.hashCode ^
-      originalImageInitMs.hashCode ^
-      proxyGenerationMs.hashCode;
+class LoadMetrics  {
+                final PlatformInt64 fileReadMs;
+final PlatformInt64 jpegDecodeMs;
+final PlatformInt64 exifParseMs;
+final PlatformInt64 originalImageInitMs;
+final PlatformInt64 proxyGenerationMs;
 
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is LoadMetrics &&
-          runtimeType == other.runtimeType &&
-          fileReadMs == other.fileReadMs &&
-          jpegDecodeMs == other.jpegDecodeMs &&
-          exifParseMs == other.exifParseMs &&
-          originalImageInitMs == other.originalImageInitMs &&
-          proxyGenerationMs == other.proxyGenerationMs;
-}
+                const LoadMetrics({required this.fileReadMs ,required this.jpegDecodeMs ,required this.exifParseMs ,required this.originalImageInitMs ,required this.proxyGenerationMs ,});
 
-class ProcessedImage {
-  final Uint8List bytes;
-  final int width;
-  final int height;
-  final BigInt sizeBytes;
-  final PlatformInt64 encodeTimeMs;
-  final TargetSizeMetrics? targetSizeMetrics;
-  final String? codecUsed;
-  final double? qualityUsed;
+                
+                
 
-  const ProcessedImage({
-    required this.bytes,
-    required this.width,
-    required this.height,
-    required this.sizeBytes,
-    required this.encodeTimeMs,
-    this.targetSizeMetrics,
-    this.codecUsed,
-    this.qualityUsed,
-  });
+                
+        @override
+        int get hashCode => fileReadMs.hashCode^jpegDecodeMs.hashCode^exifParseMs.hashCode^originalImageInitMs.hashCode^proxyGenerationMs.hashCode;
+        
 
-  @override
-  int get hashCode =>
-      bytes.hashCode ^
-      width.hashCode ^
-      height.hashCode ^
-      sizeBytes.hashCode ^
-      encodeTimeMs.hashCode ^
-      targetSizeMetrics.hashCode ^
-      codecUsed.hashCode ^
-      qualityUsed.hashCode;
+                
+        @override
+        bool operator ==(Object other) =>
+            identical(this, other) ||
+            other is LoadMetrics &&
+                runtimeType == other.runtimeType
+                && fileReadMs == other.fileReadMs&& jpegDecodeMs == other.jpegDecodeMs&& exifParseMs == other.exifParseMs&& originalImageInitMs == other.originalImageInitMs&& proxyGenerationMs == other.proxyGenerationMs;
+        
+            }
 
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ProcessedImage &&
-          runtimeType == other.runtimeType &&
-          bytes == other.bytes &&
-          width == other.width &&
-          height == other.height &&
-          sizeBytes == other.sizeBytes &&
-          encodeTimeMs == other.encodeTimeMs &&
-          targetSizeMetrics == other.targetSizeMetrics &&
-          codecUsed == other.codecUsed &&
-          qualityUsed == other.qualityUsed;
-}
+class ProcessedImage  {
+                final Uint8List bytes;
+final int width;
+final int height;
+final BigInt sizeBytes;
+final PlatformInt64 encodeTimeMs;
+final TargetSizeMetrics? targetSizeMetrics;
+final String? codecUsed;
+final double? qualityUsed;
 
-class TargetSizeIteration {
-  final int iterationNumber;
-  final double qualityUsed;
-  final int encodedSizeKb;
-  final PlatformInt64 iterationTimeMs;
-  final int distanceFromTargetKb;
-  final bool isBestCandidateUpdate;
+                const ProcessedImage({required this.bytes ,required this.width ,required this.height ,required this.sizeBytes ,required this.encodeTimeMs ,this.targetSizeMetrics ,this.codecUsed ,this.qualityUsed ,});
 
-  const TargetSizeIteration({
-    required this.iterationNumber,
-    required this.qualityUsed,
-    required this.encodedSizeKb,
-    required this.iterationTimeMs,
-    required this.distanceFromTargetKb,
-    required this.isBestCandidateUpdate,
-  });
+                
+                
 
-  @override
-  int get hashCode =>
-      iterationNumber.hashCode ^
-      qualityUsed.hashCode ^
-      encodedSizeKb.hashCode ^
-      iterationTimeMs.hashCode ^
-      distanceFromTargetKb.hashCode ^
-      isBestCandidateUpdate.hashCode;
+                
+        @override
+        int get hashCode => bytes.hashCode^width.hashCode^height.hashCode^sizeBytes.hashCode^encodeTimeMs.hashCode^targetSizeMetrics.hashCode^codecUsed.hashCode^qualityUsed.hashCode;
+        
 
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is TargetSizeIteration &&
-          runtimeType == other.runtimeType &&
-          iterationNumber == other.iterationNumber &&
-          qualityUsed == other.qualityUsed &&
-          encodedSizeKb == other.encodedSizeKb &&
-          iterationTimeMs == other.iterationTimeMs &&
-          distanceFromTargetKb == other.distanceFromTargetKb &&
-          isBestCandidateUpdate == other.isBestCandidateUpdate;
-}
+                
+        @override
+        bool operator ==(Object other) =>
+            identical(this, other) ||
+            other is ProcessedImage &&
+                runtimeType == other.runtimeType
+                && bytes == other.bytes&& width == other.width&& height == other.height&& sizeBytes == other.sizeBytes&& encodeTimeMs == other.encodeTimeMs&& targetSizeMetrics == other.targetSizeMetrics&& codecUsed == other.codecUsed&& qualityUsed == other.qualityUsed;
+        
+            }
 
-class TargetSizeMetrics {
-  final PlatformInt64 targetSizeTotalMs;
-  final int targetIterations;
-  final List<TargetSizeIteration> iterations;
-  final int finalSelectedSizeKb;
-  final double finalSelectedQuality;
+class TargetSizeIteration  {
+                final int iterationNumber;
+final double qualityUsed;
+final int encodedSizeKb;
+final PlatformInt64 iterationTimeMs;
+final int distanceFromTargetKb;
+final bool isBestCandidateUpdate;
 
-  const TargetSizeMetrics({
-    required this.targetSizeTotalMs,
-    required this.targetIterations,
-    required this.iterations,
-    required this.finalSelectedSizeKb,
-    required this.finalSelectedQuality,
-  });
+                const TargetSizeIteration({required this.iterationNumber ,required this.qualityUsed ,required this.encodedSizeKb ,required this.iterationTimeMs ,required this.distanceFromTargetKb ,required this.isBestCandidateUpdate ,});
 
-  @override
-  int get hashCode =>
-      targetSizeTotalMs.hashCode ^
-      targetIterations.hashCode ^
-      iterations.hashCode ^
-      finalSelectedSizeKb.hashCode ^
-      finalSelectedQuality.hashCode;
+                
+                
 
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is TargetSizeMetrics &&
-          runtimeType == other.runtimeType &&
-          targetSizeTotalMs == other.targetSizeTotalMs &&
-          targetIterations == other.targetIterations &&
-          iterations == other.iterations &&
-          finalSelectedSizeKb == other.finalSelectedSizeKb &&
-          finalSelectedQuality == other.finalSelectedQuality;
-}
+                
+        @override
+        int get hashCode => iterationNumber.hashCode^qualityUsed.hashCode^encodedSizeKb.hashCode^iterationTimeMs.hashCode^distanceFromTargetKb.hashCode^isBestCandidateUpdate.hashCode;
+        
+
+                
+        @override
+        bool operator ==(Object other) =>
+            identical(this, other) ||
+            other is TargetSizeIteration &&
+                runtimeType == other.runtimeType
+                && iterationNumber == other.iterationNumber&& qualityUsed == other.qualityUsed&& encodedSizeKb == other.encodedSizeKb&& iterationTimeMs == other.iterationTimeMs&& distanceFromTargetKb == other.distanceFromTargetKb&& isBestCandidateUpdate == other.isBestCandidateUpdate;
+        
+            }
+
+class TargetSizeMetrics  {
+                final PlatformInt64 targetSizeTotalMs;
+final int targetIterations;
+final List<TargetSizeIteration> iterations;
+final int finalSelectedSizeKb;
+final double finalSelectedQuality;
+
+                const TargetSizeMetrics({required this.targetSizeTotalMs ,required this.targetIterations ,required this.iterations ,required this.finalSelectedSizeKb ,required this.finalSelectedQuality ,});
+
+                
+                
+
+                
+        @override
+        int get hashCode => targetSizeTotalMs.hashCode^targetIterations.hashCode^iterations.hashCode^finalSelectedSizeKb.hashCode^finalSelectedQuality.hashCode;
+        
+
+                
+        @override
+        bool operator ==(Object other) =>
+            identical(this, other) ||
+            other is TargetSizeMetrics &&
+                runtimeType == other.runtimeType
+                && targetSizeTotalMs == other.targetSizeTotalMs&& targetIterations == other.targetIterations&& iterations == other.iterations&& finalSelectedSizeKb == other.finalSelectedSizeKb&& finalSelectedQuality == other.finalSelectedQuality;
+        
+            }
+            

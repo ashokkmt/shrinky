@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart';
 
-import 'package:app/core/telemetry/sinks/benchmark_sink.dart';
+import 'package:shrinky/core/telemetry/sinks/benchmark_sink.dart';
 import 'memory_monitor.dart';
 import 'benchmark_runner.dart';
 import 'stress_runner.dart';

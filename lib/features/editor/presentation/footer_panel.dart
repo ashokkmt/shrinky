@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gal/gal.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:app/features/editor/presentation/providers/editor_provider.dart';
-import 'package:app/features/editor/presentation/providers/editor_state_models.dart';
-import 'package:app/features/editor/presentation/providers/editor_telemetry.dart';
-import 'package:app/src/rust/api/editor.dart';
+import 'package:shrinky/features/editor/presentation/providers/editor_provider.dart';
+import 'package:shrinky/features/editor/presentation/providers/editor_state_models.dart';
+import 'package:shrinky/features/editor/presentation/providers/editor_telemetry.dart';
+import 'package:shrinky/src/rust/api/editor.dart';
 
 class FooterPanel extends ConsumerStatefulWidget {
   const FooterPanel({super.key});

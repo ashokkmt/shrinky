@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart';
-import 'package:app/features/editor/presentation/providers/editor_provider.dart';
-import 'package:app/src/rust/api/editor.dart';
-import 'package:app/core/telemetry/telemetry.dart';
-import 'package:app/core/telemetry/telemetry_event.dart';
+import 'package:shrinky/features/editor/presentation/providers/editor_provider.dart';
+import 'package:shrinky/src/rust/api/editor.dart';
+import 'package:shrinky/core/telemetry/telemetry.dart';
+import 'package:shrinky/core/telemetry/telemetry_event.dart';
 
 import 'memory_monitor.dart';
 

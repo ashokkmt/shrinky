@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
-import 'package:app/core/telemetry/sinks/benchmark_sink.dart';
+import 'package:shrinky/core/telemetry/sinks/benchmark_sink.dart';
 
 /// Defines thresholds for failing a benchmark.
 class RegressionThresholds {

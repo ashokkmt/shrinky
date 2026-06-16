@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 
-import 'package:app/core/telemetry/telemetry_config.dart';
-import 'package:app/features/editor/presentation/providers/editor_provider.dart';
-import 'package:app/features/editor/presentation/providers/performance_provider.dart';
-import 'package:app/features/editor/presentation/providers/editor_telemetry.dart';
-import 'package:app/features/editor/presentation/tools_panel.dart';
-import 'package:app/features/editor/presentation/footer_panel.dart';
-import 'package:app/features/editor/presentation/interactive_edit_view.dart';
+import 'package:shrinky/core/telemetry/telemetry_config.dart';
+import 'package:shrinky/features/editor/presentation/providers/editor_provider.dart';
+import 'package:shrinky/features/editor/presentation/providers/performance_provider.dart';
+import 'package:shrinky/features/editor/presentation/providers/editor_telemetry.dart';
+import 'package:shrinky/features/editor/presentation/tools_panel.dart';
+import 'package:shrinky/features/editor/presentation/footer_panel.dart';
+import 'package:shrinky/features/editor/presentation/interactive_edit_view.dart';
 
 class EditorScreen extends ConsumerStatefulWidget {
   const EditorScreen({super.key});

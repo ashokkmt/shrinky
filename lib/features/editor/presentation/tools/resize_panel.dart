@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:app/features/editor/presentation/providers/editor_provider.dart';
-import 'package:app/features/editor/presentation/providers/editor_state_models.dart';
-import 'package:app/features/editor/presentation/providers/editor_telemetry.dart';
-import 'package:app/src/rust/api/editor.dart';
+import 'package:shrinky/features/editor/presentation/providers/editor_provider.dart';
+import 'package:shrinky/features/editor/presentation/providers/editor_state_models.dart';
+import 'package:shrinky/features/editor/presentation/providers/editor_telemetry.dart';
+import 'package:shrinky/src/rust/api/editor.dart';
 
 class ResizePanel extends ConsumerStatefulWidget {
   const ResizePanel({super.key});

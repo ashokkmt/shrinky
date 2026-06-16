@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:app/features/editor/presentation/providers/editor_provider.dart';
-import 'package:app/features/editor/presentation/providers/editor_state_models.dart';
-import 'package:app/features/editor/presentation/providers/editor_telemetry.dart';
-import 'package:app/src/rust/api/editor.dart';
-import 'package:app/core/config/build_capabilities.dart';
+import 'package:shrinky/features/editor/presentation/providers/editor_provider.dart';
+import 'package:shrinky/features/editor/presentation/providers/editor_state_models.dart';
+import 'package:shrinky/features/editor/presentation/providers/editor_telemetry.dart';
+import 'package:shrinky/src/rust/api/editor.dart';
+import 'package:shrinky/core/config/build_capabilities.dart';
 
 class CompressPanel extends ConsumerWidget {
   const CompressPanel({super.key});

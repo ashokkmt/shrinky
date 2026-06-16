@@ -12,459 +12,266 @@ import 'dart:ffi' as ffi;
 import 'frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
 
-abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
-  RustLibApiImplPlatform({
-    required super.handler,
-    required super.wire,
-    required super.generalizedFrbRustBinding,
-    required super.portManager,
-  });
 
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_EditorEnginePtr => wire
-      ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEnginePtr;
 
-  @protected
-  AnyhowException dco_decode_AnyhowException(dynamic raw);
 
-  @protected
-  EditorEngine
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
-    dynamic raw,
-  );
+                abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
+                  RustLibApiImplPlatform({
+                    required super.handler,
+                    required super.wire,
+                    required super.generalizedFrbRustBinding,
+                    required super.portManager,
+                  });
 
-  @protected
-  EditorEngine
-  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
-    dynamic raw,
-  );
+                  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_EditorEnginePtr => wire._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEnginePtr;
 
-  @protected
-  EditorEngine
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
-    dynamic raw,
-  );
 
-  @protected
-  EditorEngine
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
-    dynamic raw,
-  );
 
-  @protected
-  String dco_decode_String(dynamic raw);
+                  @protected AnyhowException dco_decode_AnyhowException(dynamic raw);
 
-  @protected
-  ApplyMetrics dco_decode_apply_metrics(dynamic raw);
+@protected EditorEngine dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(dynamic raw);
 
-  @protected
-  bool dco_decode_bool(dynamic raw);
+@protected EditorEngine dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(dynamic raw);
 
-  @protected
-  double dco_decode_box_autoadd_f_32(dynamic raw);
+@protected EditorEngine dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(dynamic raw);
 
-  @protected
-  LoadMetrics dco_decode_box_autoadd_load_metrics(dynamic raw);
+@protected EditorEngine dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(dynamic raw);
 
-  @protected
-  TargetSizeMetrics dco_decode_box_autoadd_target_size_metrics(dynamic raw);
+@protected String dco_decode_String(dynamic raw);
 
-  @protected
-  EditOperation dco_decode_edit_operation(dynamic raw);
+@protected ApplyMetrics dco_decode_apply_metrics(dynamic raw);
 
-  @protected
-  double dco_decode_f_32(dynamic raw);
+@protected bool dco_decode_bool(dynamic raw);
 
-  @protected
-  double dco_decode_f_64(dynamic raw);
+@protected double dco_decode_box_autoadd_f_32(dynamic raw);
 
-  @protected
-  int dco_decode_i_32(dynamic raw);
+@protected LoadMetrics dco_decode_box_autoadd_load_metrics(dynamic raw);
 
-  @protected
-  PlatformInt64 dco_decode_i_64(dynamic raw);
+@protected TargetSizeMetrics dco_decode_box_autoadd_target_size_metrics(dynamic raw);
 
-  @protected
-  ImageCodec dco_decode_image_codec(dynamic raw);
+@protected EditOperation dco_decode_edit_operation(dynamic raw);
 
-  @protected
-  List<EditOperation> dco_decode_list_edit_operation(dynamic raw);
+@protected double dco_decode_f_32(dynamic raw);
 
-  @protected
-  Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
+@protected double dco_decode_f_64(dynamic raw);
 
-  @protected
-  List<TargetSizeIteration> dco_decode_list_target_size_iteration(dynamic raw);
+@protected int dco_decode_i_32(dynamic raw);
 
-  @protected
-  LoadMetrics dco_decode_load_metrics(dynamic raw);
+@protected PlatformInt64 dco_decode_i_64(dynamic raw);
 
-  @protected
-  String? dco_decode_opt_String(dynamic raw);
+@protected ImageCodec dco_decode_image_codec(dynamic raw);
 
-  @protected
-  double? dco_decode_opt_box_autoadd_f_32(dynamic raw);
+@protected List<EditOperation> dco_decode_list_edit_operation(dynamic raw);
 
-  @protected
-  LoadMetrics? dco_decode_opt_box_autoadd_load_metrics(dynamic raw);
+@protected Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
 
-  @protected
-  TargetSizeMetrics? dco_decode_opt_box_autoadd_target_size_metrics(
-    dynamic raw,
-  );
+@protected List<TargetSizeIteration> dco_decode_list_target_size_iteration(dynamic raw);
 
-  @protected
-  ProcessedImage dco_decode_processed_image(dynamic raw);
+@protected LoadMetrics dco_decode_load_metrics(dynamic raw);
 
-  @protected
-  (int, int) dco_decode_record_u_32_u_32(dynamic raw);
+@protected String? dco_decode_opt_String(dynamic raw);
 
-  @protected
-  TargetSizeIteration dco_decode_target_size_iteration(dynamic raw);
+@protected double? dco_decode_opt_box_autoadd_f_32(dynamic raw);
 
-  @protected
-  TargetSizeMetrics dco_decode_target_size_metrics(dynamic raw);
+@protected LoadMetrics? dco_decode_opt_box_autoadd_load_metrics(dynamic raw);
 
-  @protected
-  int dco_decode_u_32(dynamic raw);
+@protected TargetSizeMetrics? dco_decode_opt_box_autoadd_target_size_metrics(dynamic raw);
 
-  @protected
-  BigInt dco_decode_u_64(dynamic raw);
+@protected ProcessedImage dco_decode_processed_image(dynamic raw);
 
-  @protected
-  int dco_decode_u_8(dynamic raw);
+@protected (int,int) dco_decode_record_u_32_u_32(dynamic raw);
 
-  @protected
-  void dco_decode_unit(dynamic raw);
+@protected TargetSizeIteration dco_decode_target_size_iteration(dynamic raw);
 
-  @protected
-  BigInt dco_decode_usize(dynamic raw);
+@protected TargetSizeMetrics dco_decode_target_size_metrics(dynamic raw);
 
-  @protected
-  AnyhowException sse_decode_AnyhowException(SseDeserializer deserializer);
+@protected int dco_decode_u_32(dynamic raw);
 
-  @protected
-  EditorEngine
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
-    SseDeserializer deserializer,
-  );
+@protected BigInt dco_decode_u_64(dynamic raw);
 
-  @protected
-  EditorEngine
-  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
-    SseDeserializer deserializer,
-  );
+@protected int dco_decode_u_8(dynamic raw);
 
-  @protected
-  EditorEngine
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
-    SseDeserializer deserializer,
-  );
+@protected void dco_decode_unit(dynamic raw);
 
-  @protected
-  EditorEngine
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
-    SseDeserializer deserializer,
-  );
+@protected BigInt dco_decode_usize(dynamic raw);
 
-  @protected
-  String sse_decode_String(SseDeserializer deserializer);
+@protected AnyhowException sse_decode_AnyhowException(SseDeserializer deserializer);
 
-  @protected
-  ApplyMetrics sse_decode_apply_metrics(SseDeserializer deserializer);
+@protected EditorEngine sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(SseDeserializer deserializer);
 
-  @protected
-  bool sse_decode_bool(SseDeserializer deserializer);
+@protected EditorEngine sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(SseDeserializer deserializer);
 
-  @protected
-  double sse_decode_box_autoadd_f_32(SseDeserializer deserializer);
+@protected EditorEngine sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(SseDeserializer deserializer);
 
-  @protected
-  LoadMetrics sse_decode_box_autoadd_load_metrics(SseDeserializer deserializer);
+@protected EditorEngine sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(SseDeserializer deserializer);
 
-  @protected
-  TargetSizeMetrics sse_decode_box_autoadd_target_size_metrics(
-    SseDeserializer deserializer,
-  );
+@protected String sse_decode_String(SseDeserializer deserializer);
 
-  @protected
-  EditOperation sse_decode_edit_operation(SseDeserializer deserializer);
+@protected ApplyMetrics sse_decode_apply_metrics(SseDeserializer deserializer);
 
-  @protected
-  double sse_decode_f_32(SseDeserializer deserializer);
+@protected bool sse_decode_bool(SseDeserializer deserializer);
 
-  @protected
-  double sse_decode_f_64(SseDeserializer deserializer);
+@protected double sse_decode_box_autoadd_f_32(SseDeserializer deserializer);
 
-  @protected
-  int sse_decode_i_32(SseDeserializer deserializer);
+@protected LoadMetrics sse_decode_box_autoadd_load_metrics(SseDeserializer deserializer);
 
-  @protected
-  PlatformInt64 sse_decode_i_64(SseDeserializer deserializer);
+@protected TargetSizeMetrics sse_decode_box_autoadd_target_size_metrics(SseDeserializer deserializer);
 
-  @protected
-  ImageCodec sse_decode_image_codec(SseDeserializer deserializer);
+@protected EditOperation sse_decode_edit_operation(SseDeserializer deserializer);
 
-  @protected
-  List<EditOperation> sse_decode_list_edit_operation(
-    SseDeserializer deserializer,
-  );
+@protected double sse_decode_f_32(SseDeserializer deserializer);
 
-  @protected
-  Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
+@protected double sse_decode_f_64(SseDeserializer deserializer);
 
-  @protected
-  List<TargetSizeIteration> sse_decode_list_target_size_iteration(
-    SseDeserializer deserializer,
-  );
+@protected int sse_decode_i_32(SseDeserializer deserializer);
 
-  @protected
-  LoadMetrics sse_decode_load_metrics(SseDeserializer deserializer);
+@protected PlatformInt64 sse_decode_i_64(SseDeserializer deserializer);
 
-  @protected
-  String? sse_decode_opt_String(SseDeserializer deserializer);
+@protected ImageCodec sse_decode_image_codec(SseDeserializer deserializer);
 
-  @protected
-  double? sse_decode_opt_box_autoadd_f_32(SseDeserializer deserializer);
+@protected List<EditOperation> sse_decode_list_edit_operation(SseDeserializer deserializer);
 
-  @protected
-  LoadMetrics? sse_decode_opt_box_autoadd_load_metrics(
-    SseDeserializer deserializer,
-  );
+@protected Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
 
-  @protected
-  TargetSizeMetrics? sse_decode_opt_box_autoadd_target_size_metrics(
-    SseDeserializer deserializer,
-  );
+@protected List<TargetSizeIteration> sse_decode_list_target_size_iteration(SseDeserializer deserializer);
 
-  @protected
-  ProcessedImage sse_decode_processed_image(SseDeserializer deserializer);
+@protected LoadMetrics sse_decode_load_metrics(SseDeserializer deserializer);
 
-  @protected
-  (int, int) sse_decode_record_u_32_u_32(SseDeserializer deserializer);
+@protected String? sse_decode_opt_String(SseDeserializer deserializer);
 
-  @protected
-  TargetSizeIteration sse_decode_target_size_iteration(
-    SseDeserializer deserializer,
-  );
+@protected double? sse_decode_opt_box_autoadd_f_32(SseDeserializer deserializer);
 
-  @protected
-  TargetSizeMetrics sse_decode_target_size_metrics(
-    SseDeserializer deserializer,
-  );
+@protected LoadMetrics? sse_decode_opt_box_autoadd_load_metrics(SseDeserializer deserializer);
 
-  @protected
-  int sse_decode_u_32(SseDeserializer deserializer);
+@protected TargetSizeMetrics? sse_decode_opt_box_autoadd_target_size_metrics(SseDeserializer deserializer);
 
-  @protected
-  BigInt sse_decode_u_64(SseDeserializer deserializer);
+@protected ProcessedImage sse_decode_processed_image(SseDeserializer deserializer);
 
-  @protected
-  int sse_decode_u_8(SseDeserializer deserializer);
+@protected (int,int) sse_decode_record_u_32_u_32(SseDeserializer deserializer);
 
-  @protected
-  void sse_decode_unit(SseDeserializer deserializer);
+@protected TargetSizeIteration sse_decode_target_size_iteration(SseDeserializer deserializer);
 
-  @protected
-  BigInt sse_decode_usize(SseDeserializer deserializer);
+@protected TargetSizeMetrics sse_decode_target_size_metrics(SseDeserializer deserializer);
 
-  @protected
-  void sse_encode_AnyhowException(
-    AnyhowException self,
-    SseSerializer serializer,
-  );
+@protected int sse_decode_u_32(SseDeserializer deserializer);
 
-  @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
-    EditorEngine self,
-    SseSerializer serializer,
-  );
+@protected BigInt sse_decode_u_64(SseDeserializer deserializer);
 
-  @protected
-  void
-  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
-    EditorEngine self,
-    SseSerializer serializer,
-  );
+@protected int sse_decode_u_8(SseDeserializer deserializer);
 
-  @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
-    EditorEngine self,
-    SseSerializer serializer,
-  );
+@protected void sse_decode_unit(SseDeserializer deserializer);
 
-  @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
-    EditorEngine self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_String(String self, SseSerializer serializer);
+@protected BigInt sse_decode_usize(SseDeserializer deserializer);
 
-  @protected
-  void sse_encode_apply_metrics(ApplyMetrics self, SseSerializer serializer);
+@protected void sse_encode_AnyhowException(AnyhowException self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_bool(bool self, SseSerializer serializer);
+@protected void sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(EditorEngine self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_box_autoadd_f_32(double self, SseSerializer serializer);
+@protected void sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(EditorEngine self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_box_autoadd_load_metrics(
-    LoadMetrics self,
-    SseSerializer serializer,
-  );
+@protected void sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(EditorEngine self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_box_autoadd_target_size_metrics(
-    TargetSizeMetrics self,
-    SseSerializer serializer,
-  );
+@protected void sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(EditorEngine self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_edit_operation(EditOperation self, SseSerializer serializer);
+@protected void sse_encode_String(String self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_f_32(double self, SseSerializer serializer);
+@protected void sse_encode_apply_metrics(ApplyMetrics self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_f_64(double self, SseSerializer serializer);
+@protected void sse_encode_bool(bool self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_i_32(int self, SseSerializer serializer);
+@protected void sse_encode_box_autoadd_f_32(double self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer);
+@protected void sse_encode_box_autoadd_load_metrics(LoadMetrics self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_image_codec(ImageCodec self, SseSerializer serializer);
+@protected void sse_encode_box_autoadd_target_size_metrics(TargetSizeMetrics self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_list_edit_operation(
-    List<EditOperation> self,
-    SseSerializer serializer,
-  );
+@protected void sse_encode_edit_operation(EditOperation self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_list_prim_u_8_strict(
-    Uint8List self,
-    SseSerializer serializer,
-  );
+@protected void sse_encode_f_32(double self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_list_target_size_iteration(
-    List<TargetSizeIteration> self,
-    SseSerializer serializer,
-  );
+@protected void sse_encode_f_64(double self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_load_metrics(LoadMetrics self, SseSerializer serializer);
+@protected void sse_encode_i_32(int self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_opt_String(String? self, SseSerializer serializer);
+@protected void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_opt_box_autoadd_f_32(double? self, SseSerializer serializer);
+@protected void sse_encode_image_codec(ImageCodec self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_opt_box_autoadd_load_metrics(
-    LoadMetrics? self,
-    SseSerializer serializer,
-  );
+@protected void sse_encode_list_edit_operation(List<EditOperation> self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_opt_box_autoadd_target_size_metrics(
-    TargetSizeMetrics? self,
-    SseSerializer serializer,
-  );
+@protected void sse_encode_list_prim_u_8_strict(Uint8List self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_processed_image(
-    ProcessedImage self,
-    SseSerializer serializer,
-  );
+@protected void sse_encode_list_target_size_iteration(List<TargetSizeIteration> self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_record_u_32_u_32((int, int) self, SseSerializer serializer);
+@protected void sse_encode_load_metrics(LoadMetrics self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_target_size_iteration(
-    TargetSizeIteration self,
-    SseSerializer serializer,
-  );
+@protected void sse_encode_opt_String(String? self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_target_size_metrics(
-    TargetSizeMetrics self,
-    SseSerializer serializer,
-  );
+@protected void sse_encode_opt_box_autoadd_f_32(double? self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_u_32(int self, SseSerializer serializer);
+@protected void sse_encode_opt_box_autoadd_load_metrics(LoadMetrics? self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_u_64(BigInt self, SseSerializer serializer);
+@protected void sse_encode_opt_box_autoadd_target_size_metrics(TargetSizeMetrics? self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_u_8(int self, SseSerializer serializer);
+@protected void sse_encode_processed_image(ProcessedImage self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_unit(void self, SseSerializer serializer);
+@protected void sse_encode_record_u_32_u_32((int,int) self, SseSerializer serializer);
 
-  @protected
-  void sse_encode_usize(BigInt self, SseSerializer serializer);
-}
+@protected void sse_encode_target_size_iteration(TargetSizeIteration self, SseSerializer serializer);
+
+@protected void sse_encode_target_size_metrics(TargetSizeMetrics self, SseSerializer serializer);
+
+@protected void sse_encode_u_32(int self, SseSerializer serializer);
+
+@protected void sse_encode_u_64(BigInt self, SseSerializer serializer);
+
+@protected void sse_encode_u_8(int self, SseSerializer serializer);
+
+@protected void sse_encode_unit(void self, SseSerializer serializer);
+
+@protected void sse_encode_usize(BigInt self, SseSerializer serializer);
+                }
+                
+
 
 // Section: wire_class
 
-class RustLibWire implements BaseWire {
-  factory RustLibWire.fromExternalLibrary(ExternalLibrary lib) =>
-      RustLibWire(lib.ffiDynamicLibrary);
 
-  /// Holds the symbol lookup function.
-  final ffi.Pointer<T> Function<T extends ffi.NativeType>(String symbolName)
-  _lookup;
+        class RustLibWire implements BaseWire {
 
-  /// The symbols are looked up in [dynamicLibrary].
-  RustLibWire(ffi.DynamicLibrary dynamicLibrary)
-    : _lookup = dynamicLibrary.lookup;
+            factory RustLibWire.fromExternalLibrary(ExternalLibrary lib) =>
+              RustLibWire(lib.ffiDynamicLibrary);
+        
+            /// Holds the symbol lookup function.
+            final ffi.Pointer<T> Function<T extends ffi.NativeType>(String symbolName)
+                _lookup;
+  
+            /// The symbols are looked up in [dynamicLibrary].
+            RustLibWire(ffi.DynamicLibrary dynamicLibrary)
+                : _lookup = dynamicLibrary.lookup;
 
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
-    ffi.Pointer<ffi.Void> ptr,
-  ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
-      ptr,
-    );
-  }
+            
+            void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
+              ffi.Pointer<ffi.Void> ptr,
+            ) {
+              return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
+                ptr,
+              );
+            }
 
-  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEnginePtr =
-      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
-        'frbgen_app_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine',
-      );
-  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine =
-      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEnginePtr
-          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+            late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEnginePtr = _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>('frbgen_shrinky_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine');
+            late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine = _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEnginePtr.asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+            
+            void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
+              ffi.Pointer<ffi.Void> ptr,
+            ) {
+              return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
+                ptr,
+              );
+            }
 
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
-    ffi.Pointer<ffi.Void> ptr,
-  ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine(
-      ptr,
-    );
-  }
-
-  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEnginePtr =
-      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
-        'frbgen_app_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine',
-      );
-  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine =
-      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEnginePtr
-          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
-}
+            late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEnginePtr = _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>('frbgen_shrinky_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine');
+            late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEngine = _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEditorEnginePtr.asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+            
+        }
+        

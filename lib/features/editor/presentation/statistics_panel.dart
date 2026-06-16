@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:app/features/editor/presentation/providers/editor_provider.dart';
+import 'package:shrinky/features/editor/presentation/providers/editor_provider.dart';
 
 class StatisticsPanel extends ConsumerWidget {
   const StatisticsPanel({super.key});

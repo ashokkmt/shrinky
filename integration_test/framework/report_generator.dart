@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:app/core/telemetry/sinks/benchmark_sink.dart';
+import 'package:shrinky/core/telemetry/sinks/benchmark_sink.dart';
 
 class ReportGenerator {
   final String outputDir;

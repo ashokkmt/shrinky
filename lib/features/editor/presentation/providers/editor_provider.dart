@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:app/src/rust/api/editor.dart';
+import 'package:shrinky/src/rust/api/editor.dart';
 import 'dart:typed_data';
 import 'editor_state_models.dart';
 import 'optimization_cache.dart';

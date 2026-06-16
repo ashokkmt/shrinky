@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:app/src/rust/frb_generated.dart';
+import 'package:shrinky/src/rust/frb_generated.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:io';
 
-import 'package:app/core/telemetry/sinks/benchmark_sink.dart';
+import 'package:shrinky/core/telemetry/sinks/benchmark_sink.dart';
 import 'framework/run_benchmarks.dart';
 import 'framework/report_generator.dart';
 

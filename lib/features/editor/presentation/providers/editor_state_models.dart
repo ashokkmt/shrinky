@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:app/src/rust/api/editor.dart';
+import 'package:shrinky/src/rust/api/editor.dart';
 
 enum EditorTool { edit, resize, compress }
 enum ExportMode { quality, targetSize }

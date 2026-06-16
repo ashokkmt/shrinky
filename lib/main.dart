@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:app/src/rust/frb_generated.dart';
+import 'package:shrinky/src/rust/frb_generated.dart';
 import 'package:path_provider/path_provider.dart';
 import 'core/theme/app_theme.dart';
 import 'core/routing/app_router.dart';
@@ -10,7 +10,7 @@ import 'core/telemetry/telemetry_event.dart';
 import 'core/telemetry/sinks/jsonl_disk_sink.dart';
 import 'core/telemetry/sinks/overlay_sink.dart';
 import 'core/telemetry/telemetry_config.dart';
-import 'package:app/src/rust/api/telemetry.dart';
+import 'package:shrinky/src/rust/api/telemetry.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   ErrorLogger.setupErrorHandlers();
