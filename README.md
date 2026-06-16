@@ -161,19 +161,65 @@ If you must run manually, the Telemetry architecture is driven by the `--dart-de
 
 ## Testing & Benchmarks
 
-Because this project is heavily performance-focused, it relies on automated on-device benchmarking to prevent regressions.
+Because this project is heavily performance-focused, it relies on an ADB-powered automated on-device benchmarking framework to prevent regressions, measure real-world performance on physical Android devices, and validate cache, history, and memory behavior.
 
-### Unit Tests
-Run via `make test`. Validates UI logic, Riverpod providers, and routing.
+### Unit & Integration Tests
 
-### Integration Tests
-Run via `make integration-test`. Standard Flutter `integration_test` scripts to validate complete user flows on a device.
+- **Unit Tests:** Run via `make test`. Validates UI logic, Riverpod providers, and routing.
+- **Integration Tests:** Run via `make integration-test`. Standard Flutter `integration_test` scripts to validate complete user flows on a device. Alternatively, run directly on a specific device:
+  ```bash
+  flutter test integration_test/device_benchmark_test.dart -d <device_id>
+  ```
 
-### Benchmark Framework
+### Automated Benchmark Pipeline
+
 The Benchmark Framework acts as a headless driver. It loads a massive test dataset and forces the Rust engine through thousands of operations while tracking memory, RSS peaks, and execution times.
-- **Core Benchmarks:** Tests load times, target size optimization, and export cache hits. (`make benchmark`)
-- **Stress Tests:** Bombards the FFI bridge with rapid, concurrent edit chains to test thread safety. (`make stress`)
-- **Soak Tests:** Runs a 5+ minute endless loop to detect native memory leaks. (`make soak`)
+
+The recommended way to run benchmarks is through the automated pipeline, which handles building the APK, pushing the dataset, running the tests via ADB, pulling the results, and generating a report:
+
+```bash
+dart run scripts/adb_benchmark_runner.dart
+```
+
+**Flags:**
+- `--skip-build` — Skip dataset generation, APK build, and push (use when re-running for faster iteration)
+- `--stress` — Include edit chain stress + undo/redo torture tests
+- `--soak` — Include 5-minute long session soak test to detect memory leaks
+
+Examples:
+```bash
+# Re-run without rebuilding
+dart run scripts/adb_benchmark_runner.dart --skip-build
+
+# Full stress test run
+dart run scripts/adb_benchmark_runner.dart --stress --soak
+```
+
+*Note: You can also trigger these via the Makefile with `make benchmark`, `make stress`, and `make soak`.*
+
+### What Gets Tested
+
+- **Core Benchmarks:** Image Load, Preview Generation, Undo/Redo latency, Export Generation, Target Size optimization, Resize downscaling, and Cache Validation.
+- **Stress Tests:** Rapid edit chains (to track latency scaling and memory growth) and Undo/Redo torture cycles.
+- **Soak Tests:** A 5-minute continuous loop of edits, undos, redos, and exports to detect performance degradation over time.
+
+### Regression Detection & Reports
+
+The framework automatically compares new results against the stored baseline (`Core_Pipeline_latest.json`). It fails if:
+- **P95 Latency increases by > 15%**
+- **Peak Memory increases by > 20%**
+
+To reset the baseline, simply delete `Core_Pipeline_latest.json` from the output directory.
+
+Reports are generated in `logs/adb_benchmarks/` in JSON, CSV, and Markdown formats. A combined `Device_Benchmark_Report.md` is also generated which includes device specs and thermal data (polled every 15 seconds via ADB to identify thermal throttling).
+
+### Generating Datasets
+
+To synthesize test images without running benchmarks, use:
+```bash
+dart run scripts/generate_dataset.dart
+```
+This generates images (1MP to 64MP JPEGs, and PNGs) in `integration_test/assets/dataset/`.
 
 > **Note on Codecs:** Experimental codecs are benchmarked internally and may be visible during `make run`, `make internal`, and `make profiling`. Benchmark results for these codecs should not be interpreted as production guarantees.
 
