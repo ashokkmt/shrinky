@@ -133,7 +133,8 @@ class _EmbeddedCropWidgetState extends State<EmbeddedCropWidget> {
               initialSize: 0.8,
               baseColor: Colors.transparent,
               maskColor: Colors.black54,
-              cornerDotBuilder: (size, edgeAlignment) => const DotControl(color: Colors.blue),
+              cornerDotBuilder: (size, edgeAlignment) =>
+                  const DotControl(color: Colors.blue),
               interactive: true,
             ),
           ),

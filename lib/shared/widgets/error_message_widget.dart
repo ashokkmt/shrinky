@@ -15,7 +15,10 @@ class ErrorMessageWidget extends StatelessWidget {
         Expanded(
           child: Text(
             errorMessage,
-            style: const TextStyle(color: Colors.red, fontWeight: FontWeight.w500),
+            style: const TextStyle(
+              color: Colors.red,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ),
       ],

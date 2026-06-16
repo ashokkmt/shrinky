@@ -87,3 +87,8 @@ key.properties
 
 # Coverage
 coverage/
+
+# Performance Logs (dev-only)
+logs/
+perf_logs
+integration_test/assets/dataset

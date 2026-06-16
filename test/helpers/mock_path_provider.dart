@@ -6,16 +6,15 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 class MockPathProviderPlatform extends Fake
     with MockPlatformInterfaceMixin
     implements PathProviderPlatform {
-  
   final String tempPath;
-  
+
   MockPathProviderPlatform(this.tempPath);
 
   @override
   Future<String?> getTemporaryPath() async {
     return tempPath;
   }
-  
+
   @override
   Future<String?> getApplicationDocumentsPath() async {
     return tempPath;

@@ -44,6 +44,11 @@ dependencies:
   crop_your_image: ^1.0.3
   path_provider_platform_interface: ^2.1.2
   plugin_platform_interface: ^2.1.8
+  rust_lib_app:
+    path: rust_builder
+  flutter_rust_bridge: 2.12.0
+  freezed_annotation: ^3.1.0
+  uuid: ^4.5.3
 
 dev_dependencies:
   flutter_test:
@@ -59,6 +64,8 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_native_splash: ^2.4.8
   flutter_launcher_icons: ^0.14.4
+  build_runner: 2.15.0
+  freezed: 3.2.5
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -72,7 +79,7 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/branding/icon.png
+    - assets/branding/shrinky_logo.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:
@@ -108,4 +115,4 @@ flutter:
 flutter_launcher_icons:
   android: true
   ios: false
-  image_path: "assets/branding/icon.png"
+  image_path: "assets/branding/shrinky_logo.png"

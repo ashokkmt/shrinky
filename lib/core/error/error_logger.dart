@@ -8,7 +8,7 @@ class ErrorLogger {
     }
     // Local logging only, no crash reporting SDK per requirements
   }
-  
+
   static void setupErrorHandlers() {
     FlutterError.onError = (details) {
       logError(details.exception, details.stack);

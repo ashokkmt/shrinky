@@ -2,8 +2,6 @@ import 'package:share_plus/share_plus.dart';
 import 'package:gal/gal.dart';
 
 class FileUtils {
-
-
   static Future<void> shareFiles(List<String> filePaths) async {
     final xFiles = filePaths.map((p) => XFile(p)).toList();
     await SharePlus.instance.share(ShareParams(files: xFiles));

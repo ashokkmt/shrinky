@@ -27,10 +27,12 @@ class TestImageGenerator {
         throw Exception('Unsupported format: $format');
     }
 
-    final directory = await Directory.systemTemp.createTemp('image_utility_test');
+    final directory = await Directory.systemTemp.createTemp(
+      'image_utility_test',
+    );
     final filePath = path.join(directory.path, 'mock_image.$format');
     await File(filePath).writeAsBytes(bytes);
-    
+
     return filePath;
   }
 }

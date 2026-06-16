@@ -1,0 +1,31 @@
+[package]
+name = "rust_lib_app"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+anyhow = "1.0.102"
+flutter_rust_bridge = "=2.12.0"
+image = "0.25.10"
+mozjpeg = "0.10.13"
+oxipng = "10.1.1"
+ravif = "0.13.0"
+webp = "0.3.1"
+kamadak-exif = "0.5.5"
+imageproc = "0.25"
+tracing = { version = "0.1.40", features = ["release_max_level_info"] }
+tracing-subscriber = { version = "0.3.18", features = ["env-filter"] }
+
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

@@ -13,7 +13,8 @@ class ProcessingProgressWidget extends StatefulWidget {
   });
 
   @override
-  State<ProcessingProgressWidget> createState() => _ProcessingProgressWidgetState();
+  State<ProcessingProgressWidget> createState() =>
+      _ProcessingProgressWidgetState();
 }
 
 class _ProcessingProgressWidgetState extends State<ProcessingProgressWidget>
@@ -24,7 +25,10 @@ class _ProcessingProgressWidgetState extends State<ProcessingProgressWidget>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(seconds: 4));
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 4),
+    );
     _animation = AlwaysStoppedAnimation(widget.completedProgress);
     _startSimulation();
   }
@@ -38,9 +42,10 @@ class _ProcessingProgressWidgetState extends State<ProcessingProgressWidget>
     double chunk = widget.totalItems > 0 ? 1.0 / widget.totalItems : 1.0;
     double target = base + (chunk * 0.8); // 80% ceiling per item
 
-    _animation = Tween<double>(begin: base, end: target).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
-    );
+    _animation = Tween<double>(
+      begin: base,
+      end: target,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
 
     _controller.forward(from: 0.0);
   }
@@ -68,22 +73,26 @@ class _ProcessingProgressWidgetState extends State<ProcessingProgressWidget>
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
-        double currentVal = widget.completedProgress >= 1.0 
-            ? 1.0 
+        double currentVal = widget.completedProgress >= 1.0
+            ? 1.0
             : _animation.value;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Semantics(
-              label: 'Processing status: ${widget.statusText}, progress: ${(currentVal * 100).toStringAsFixed(0)} percent',
+              label:
+                  'Processing status: ${widget.statusText}, progress: ${(currentVal * 100).toStringAsFixed(0)} percent',
               value: '${(currentVal * 100).toStringAsFixed(0)}%',
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
                     widget.statusText,
-                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 14,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 8),

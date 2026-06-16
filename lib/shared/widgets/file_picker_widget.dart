@@ -13,7 +13,7 @@ class FilePickerWidget extends StatelessWidget {
 
   Future<void> _pickFiles(BuildContext context) async {
     final ImagePicker picker = ImagePicker();
-    
+
     List<XFile> pickedFiles = [];
     if (allowMultiple) {
       pickedFiles = await picker.pickMultiImage();
@@ -38,7 +38,9 @@ class FilePickerWidget extends StatelessWidget {
       if (skippedUnsupported && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Unsupported formats (like WEBP) were skipped. Only JPG and PNG are supported.'),
+            content: Text(
+              'Unsupported formats (like WEBP) were skipped. Only JPG and PNG are supported.',
+            ),
             duration: Duration(seconds: 3),
           ),
         );
